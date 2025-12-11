@@ -1,0 +1,211 @@
+
+.signup-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  }
+  
+  .signup-left {
+    margin-top: 300px;
+    margin-left: 260px;
+    max-width: 480px;
+  }
+  
+  .signup-right {
+    flex: 1;
+    background-color: #3b3b3b;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+  }
+  
+  .imageshifaa {
+    margin-bottom: 30px;
+    width: 70%;
+    max-width: 300px;
+  }
+  
+  .imageshifaa img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+  
+  .paragshifaa {
+    width: 100%;
+  }
+  
+  .paragshifaa p {
+    color: white;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: 0.5px;
+  }
+  
+  .imageshifaadark{
+    height: 64px;
+    width: 200px;
+    margin-left: 140px;
+    margin-bottom: 20px;    
+  }
+  
+  .auth-options {
+    width: 100%;
+  }
+  
+  .google-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 24px;
+  }
+  
+  .google-btn img {
+    margin-right: 8px;
+    width: 20px;
+    height: 20px;
+  }
+  
+  .divider {
+    display: flex;
+    align-items: center;
+    margin: 24px 0;
+  }
+  
+  .divider-line {
+    flex-grow: 1;
+    height: 1px;
+    background-color: #e6e6e6;
+  }
+  
+  .divider-text {
+    padding: 0 16px;
+    color: #666;
+    font-size: 14px;
+  }
+  
+  .error-message {
+    color: #e63946;
+    font-size: 12px;
+    margin-top: 4px;
+    padding-left: 2px;
+  }
+  
+  .form-group {
+    margin-bottom: 20px;
+  }
+  
+  .email-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  
+  .continue-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #3b3b3b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 16px;
+  }
+  
+  .terms-text {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  
+  .terms-link, .privacy-link {
+    color: #0073ea;
+    text-decoration: none;
+  }
+
+    @media (max-width: 1024px) {
+      .signup-container {
+        grid-template-columns: 1fr;
+      }
+  
+      .signup-left {
+        padding: 40px 20px;
+        margin: 0 auto;
+        max-width: 600px;
+      }
+  
+      .signup-right {
+        padding: 40px 20px;
+      }
+  
+      .imageshifaadark {
+        margin: 0 auto 20px auto;
+      }
+  
+      .welcome-title {
+        margin-left: 0;
+        text-align: center;
+      }
+  
+      .account-text {
+        margin-left: 0;
+      }
+    }
+  
+    @media (max-width: 600px) {
+      .welcome-title {
+        font-size: 24px;
+      }
+  
+      .paragshifaa p {
+        font-size: 22px;
+      }
+  
+      .continue-btn,
+      .google-btn,
+      .email-input {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+        .password-wrapper {
+          position: relative;
+        }
+    
+        .password-wrapper input {
+          width: 100%;
+          padding-right: 40px;
+          box-sizing: border-box;
+        }
+    
+        .toggle-password {
+          position: absolute;
+          right: 12px;
+          top: 50%;
+          transform: translateY(-50%);
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }

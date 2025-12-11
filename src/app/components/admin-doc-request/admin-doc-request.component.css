@@ -1,0 +1,244 @@
+.admin-dashboard {
+    display: flex;
+    height: 100vh;
+    background-color: #f8f9fa;
+    font-family: 'Roboto', sans-serif;
+  }
+
+  .sidebar {
+    width: 250px;
+    background-color: #343a40;
+    color: #fff;
+    height: 100%;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+  }
+    .sidebar-divider {
+      border: none;
+      border-top: 1px solid #ccc;
+      margin: 10px 0;
+    }
+  
+  .sidebar-brand {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid #495057;
+  }
+  
+  .sidebar-brand img {
+    height: 40px;
+  }
+  
+  .sidebar-menu {
+    padding-top: 20px;
+  }
+  
+  .sidebar-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    margin-left: -20px;
+     margin-top: 150px;
+  }
+  
+  .sidebar-menu li {
+    margin-bottom: 5px;
+  }
+  
+  .sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #ced4da;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+  }
+  
+  .sidebar-menu li a:hover {
+    background-color: #495057;
+    color: #fff;
+  }
+  
+  
+  
+  .sidebar-menu .icon {
+    margin-right: 10px;
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+  }
+  
+  .badge {
+    position: absolute;
+    right: 15px;
+    background-color: #dc3545;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .main-content {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .navbar {
+    background-color: #fff;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 20px;
+  }
+  
+  .navbar-profile {
+    display: flex;
+    align-items: center;
+  }
+  
+  .notification-icon {
+    font-size: 20px;
+    margin-right: 20px;
+    position: relative;
+    cursor: pointer;
+  }
+  
+  .notification-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #dc3545;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .user-info {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  
+  .user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-left: 10px;
+    object-fit: cover;
+    border: 2px solid #dee2e6;
+  }
+  
+  .user-name {
+    font-weight: 500;
+    color: #495057;
+  }
+  
+  .user-role {
+    font-size: 12px;
+    color: #6c757d;
+  }
+.content-area {
+  background: #fff;
+  padding: 20px;
+  border-radius: 5px;
+  min-height: 500px;
+}
+
+.content-area h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+.doctor-requests {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+.doctor-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.doctor-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.doctor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.doctor-card h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #2980b9;
+}
+
+.doctor-card p {
+  margin: 0;
+  color: #555;
+}
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-spinner {
+    text-align: center;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-spinner p {
+    color: #333;
+    font-size: 18px;
+    margin-top: 10px;
+}
+.dashboard-container {
+  padding: 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9fafb;
+  color: #333;
+}
+
+canvas {
+  max-width: 100%;
+  height: auto !important;
+}

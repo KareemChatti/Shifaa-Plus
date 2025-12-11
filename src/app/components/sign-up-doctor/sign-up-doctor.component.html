@@ -1,0 +1,106 @@
+<div class="isolate custom-background px-6 py-24 sm:py-32 lg:px-8">
+  <div class="floating-image-container">
+    <img src="assets/img/shifaplus.png" alt="Shifa Plus Logo" class="floating-logo">
+  </div>
+  
+  <div class="signup-container">
+    <div class="card">
+      <div class="card-header">
+        <h2>Doctor Registration Form</h2>
+        <div class="form-divider">
+          <span class="divider-line"></span>
+          <h5 class="divider-text">Please fill all fields</h5>
+          <span class="divider-line"></span>
+        </div>
+        
+      </div>
+        
+      <div class="card-body">
+        <form [formGroup]="doctorForm" (ngSubmit)="onSubmit()">
+          <div *ngIf="success" class="alert alert-success">
+            {{ success }}
+          </div>
+          <div *ngIf="error" class="alert alert-danger">
+            {{ error }}
+          </div>
+          
+  
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="firstName" class="form-label">First Name *</label>
+              <input 
+                type="text" 
+                id="firstName" 
+                formControlName="firstName" 
+                class="form-control"
+                [ngClass]="{ 'is-invalid': submitted && doctorForm.controls['firstName'].errors }"
+              >
+              <div *ngIf="submitted && doctorForm.controls['firstName'].errors" class="invalid-feedback">
+                <div *ngIf="doctorForm.controls['firstName'].errors['required']">First name is required</div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="lastName" class="form-label">Last Name *</label>
+              <input 
+                type="text" 
+                id="lastName" 
+                formControlName="lastName" 
+                class="form-control"
+                [ngClass]="{ 'is-invalid': submitted && doctorForm.controls['lastName'].errors }"
+              >
+              <div *ngIf="submitted && doctorForm.controls['lastName'].errors" class="invalid-feedback">
+                <div *ngIf="doctorForm.controls['lastName'].errors['required']">Last name is required</div>
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="specialty" class="form-label">Specialty *</label>
+            <input 
+              type="text" 
+              id="specialty" 
+              formControlName="specialty" 
+              class="form-control"
+              [ngClass]="{ 'is-invalid': submitted && doctorForm.controls['specialty'].errors }"
+              placeholder="e.g., Cardiology, Pediatrics, Neurology"
+            >
+            <div *ngIf="submitted && doctorForm.controls['specialty'].errors" class="invalid-feedback">
+              <div *ngIf="doctorForm.controls['specialty'].errors['required']">Specialty is required</div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="documentPdf" class="form-label">Upload Credentials (PDF)</label>
+            <input 
+              type="file" 
+              id="documentPdf" 
+              class="form-control" 
+              (change)="onDocumentSelect($event)"
+              accept=".pdf"
+            >
+            <small class="form-text text-muted">Upload your medical licenses, certificates, or other credentials (PDF only, max 5MB)</small>
+            <div *ngIf="submitted && doctorForm.controls['documentPdf'].errors" class="invalid-feedback">
+              <div *ngIf="doctorForm.controls['documentPdf'].errors['documentPdf']">certificate or license is required</div>
+            </div>
+          </div>
+          <div class="d-grid gap-2 mt-4">
+            <button 
+              type="submit" 
+              class="btn btn-primary btn-lg"
+              [disabled]="loading"
+            >
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+              Register
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+  
+    <div class="loading-overlay" *ngIf="loading">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+  </div>
+</div>

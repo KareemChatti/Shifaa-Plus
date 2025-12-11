@@ -1,0 +1,40 @@
+<nav class="navbar">
+    <div class="container navbar-container">
+        <div class="navbar-logo">
+            <img src="assets/img/shifaplus.png" alt="Logo" class="logo-image">
+        </div>
+
+        <div class="navbar-search">
+            <div class="search-wrapper">
+                <i class="search-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </i>
+                <input type="text" [(ngModel)]="searchQuery" (ngModelChange)="onSearch()" placeholder="Search your doctor...">
+            </div>
+        </div>
+
+        <div class="navbar-menu">
+            <div class="auth-buttons">
+                <div class="signin-dropdown">
+                    <button class="auth-btn-signin" (click)="toggleSignInDropdown()">Sign In</button>
+                    <div class="dropdown-content" *ngIf="showSignInDropdown">
+                        <a (click)="signInPatient()">Sign In as Patient</a>
+                        <a (click)="signInDoctor()">Sign In as Doctor</a>
+                    </div>
+                </div>
+        
+                <div class="signup-dropdown">
+                    <button class="auth-btn" (click)="toggleSignUpDropdown()">Signup</button>
+                    <div class="dropdown-content" *ngIf="showSignUpDropdown">
+                        <a (click)="signUpPatient()">Signup as Patient</a>
+                        <a (click)="signUpDoctor()">Signup as Doctor</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>

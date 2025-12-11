@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>Doctor Details</h2>
+
+<mat-dialog-content>
+  <div class="doctor-details">
+    <p><strong>Name:</strong> {{ doctor.firstName }} {{ doctor.lastName }}</p>
+    <p><strong>Specialty:</strong> {{ doctor.specialty }}</p>
+    <p *ngIf="doctor.yearsExperience"><strong>Experience:</strong> {{ doctor.yearsExperience }} years</p>
+    <p *ngIf="doctor.address"><strong>Location:</strong> {{ doctor.address?.city }}, {{ doctor.address?.state }}</p>
+    <h3>Medical Certificate</h3>
+    <div *ngIf="isLoading" class="loading-container">
+      <mat-spinner diameter="40" color="accent"></mat-spinner>
+      <p>Loading document...</p>
+    </div>
+  
+    <div *ngIf="errorMessage && !isLoading" class="error-container">
+      <p class="error-message">{{ errorMessage }}</p>
+    </div>
+    <div *ngIf="pdfUrl && !isLoading && !errorMessage" class="pdf-container">
+      <iframe 
+        [src]="pdfUrl"
+        width="100%" 
+        height="500px"
+        frameborder="0">
+      </iframe>
+    </div>
+    <div *ngIf="!pdfUrl && !isLoading && !errorMessage" class="no-document">
+      <p>No document available for review.</p>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button class="approve-btn" (click)="approveDoctor()">Approve</button>
+  <button mat-raised-button class="reject-btn" (click)="rejectDoctor()">Reject</button>
+  <button mat-button class="cancel-btn" (click)="onCancel()">Cancel</button>
+</mat-dialog-actions>

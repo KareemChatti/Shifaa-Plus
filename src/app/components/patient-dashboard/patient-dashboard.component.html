@@ -1,0 +1,302 @@
+<div class="patient-profile">
+<div class="sidebar">
+  <div class="sidebar-brand">
+    <img src="assets/img/shifaplus.png" alt="Logo" />
+  </div>
+
+  <div class="sidebar-menu">
+    <ul>
+      <li>
+        <svg
+          class="w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+          aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 21">
+          <path d="M16.975 11H10V4.025a1 1 0 0 0-1.066-.998 8.5 8.5 0 1 0 9.039 9.039.999.999 0 0 0-1-1.066h.002Z" />
+          <path
+            d="M12.5 0c-.157 0-.311.01-.565.027A1 1 0 0 0 11 1.02V10h8.975a1 1 0 0 0 1-.935c.013-.188.028-.374.028-.565A8.51 8.51 0 0 0 12.5 0Z" />
+        </svg>
+        <a (click)="viewDashboard()">
+          Dashboard
+        </a>
+      </li>
+      <hr class="sidebar-divider" />
+      <li>
+        <svg
+          class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+          aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 18">
+          <path
+            d="M14 2a3.963 3.963 0 0 0-1.4.267 6.439 6.439 0 0 1-1.331 6.638A4 4 0 1 0 14 2Zm1 9h-1.264A6.957 6.957 0 0 1 15 15v2a2.97 2.97 0 0 1-.184 1H19a1 1 0 0 0 1-1v-1a5.006 5.006 0 0 0-5-5ZM6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z" />
+        </svg>
+        <a (click)="viewProfile()">
+          Profile
+        </a>
+      </li>
+      <hr class="sidebar-divider" />
+        <li>
+          <svg
+            class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+            aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 16">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M1 8h11m0 0L8 4m4 4-4 4m4-11h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3" />
+          </svg>
+          <a (click)="signOut()">
+            Sign Out
+          </a>
+        </li>
+    </ul>
+  </div>
+  
+      <div style="text-align: center; padding: 12px 0; font-size: 12px; color: gray; margin-top: 130%;">
+          <hr class="sidebar-divider" />
+        © 2025–2026
+      </div>
+</div>
+  <div class="navbar">
+    <div class="navbar-profile">
+      <div class="user-info">
+        <div>
+          <div class="user-name">{{ patient?.firstName }} {{ patient?.lastName }}</div>
+          <div class="user-role">Patient</div>
+        </div>
+        <img [src]="getProfileImageUrl()" alt="User Avatar" class="user-avatar" />
+      </div>
+    </div>
+  </div>
+  <div class="min-h-screen">
+    <div class="navbar-search">
+      <div class="search-wrapper">
+        <p>Find your doctor</p>
+        <div class="search-container">
+          <i class="search-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </i>
+          <input [(ngModel)]="searchTerm" type="text" placeholder="Search by name, specialty, or location..."
+            (input)="searchDoctors()" />
+        </div>
+      </div>
+    </div>
+    
+
+   
+    <div *ngIf="filteredDoctors.length > 0">
+      <div class="doctors-grid">
+        <div *ngFor="let doctor of filteredDoctors" class="doctor-card" (click)="goToDoctorProfile(doctor.id ?? 0)">
+          <div class="doctor-image-container">
+            <img [src]="getDoctorProfileImageUrl(doctor)" alt="Profile Image" />
+            <div class="doctor-specialty">{{ doctor.specialty }}</div>
+          </div>
+          <div class="doctor-info">
+            <h3 class="doctor-name">{{ doctor.firstName }} {{ doctor.lastName }}</h3>
+            <h5 class="doctor-location">
+              {{ doctor.address.state }}, {{ doctor.address.city }} - {{ doctor.address.postalCode }}
+            </h5>
+            <p class="doctor-bio">{{ doctor.bio }}</p>
+            <div class="doctor-rating">
+              <div class="stars">
+                <span class="star" [ngClass]="{'filled': (ratings.get(doctor.id ?? 0)?.averageRating ?? 0) >= 1}">★</span>
+                <span class="star" [ngClass]="{'filled': (ratings.get(doctor.id ?? 0)?.averageRating ?? 0) >= 2}">★</span>
+                <span class="star" [ngClass]="{'filled': (ratings.get(doctor.id ?? 0)?.averageRating ?? 0) >= 3}">★</span>
+                <span class="star" [ngClass]="{'filled': (ratings.get(doctor.id ?? 0)?.averageRating ?? 0) >= 4}">★</span>
+                <span class="star" [ngClass]="{'filled': (ratings.get(doctor.id ?? 0)?.averageRating ?? 0) >= 5}">★</span>
+              </div>
+              <span class="rating-count">{{ ratings.get(doctor.id ?? 0)?.totalRatings }} reviews</span>
+            </div>
+            <button class="appointment-btn">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="filteredDoctors.length === 0 && searchTerm" class="not-found-container">
+        <div class="not-found-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <h3 class="not-found-title">No Doctors Found</h3>
+        <p class="not-found-message">We couldn't find any doctors matching your search criteria.</p>
+        </div>
+    <div *ngIf="loading">
+      <p>Loading...</p>
+    </div>
+    <div *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+    </div>
+
+    <div class="list">
+      <div class="container cards-row">
+    <div class="box">
+        <div class="box1">
+            <h3 class="section-title text-gray-500 font-sans">🕒 Upcoming Appointments</h3>
+    
+            <div *ngIf="appointments.length > 0 && doctors.length > 0; else noAppointments" class="mt-4">
+                <div *ngFor="let appointment of appointments | slice:0:2"
+                    class="appointment1 bg-gray-100 p-4 rounded-lg shadow-sm mb-4 hover:bg-gray-50 transition duration-300">
+                    <div class="flex items-center space-x-3">
+                        <div class="green-dot w-3 h-3 rounded-full bg-green-500"></div>
+                        <p class="text-lg font-medium text-gray-700">
+                            {{ appointment.description }} - Dr. {{ getDoctorName(appointment.doctorId) }}
+                        </p>
+                    </div>
+                  <p class="text-sm text-gray-700 mt-1">
+                    {{ formatDate(appointment.date) }} at {{ appointment.time }}
+                  </p>
+
+    
+                    <div class="appointment-actions mt-3 flex space-x-4">
+                      <button
+                        class="cancel-btn "
+                        (click)="cancelAppointmentClicked(appointment)">
+                        Cancel
+                      </button>
+                      
+                      <button
+                        class="reschedule-btn"
+                        (click)="rescheduleAppointment(appointment)">
+                        Reschedule
+                      </button>
+
+                    </div>
+                </div>
+    
+                  <div class="see-all" *ngIf="appointments.length > 1">
+                <a  (click)="showAppointmentsModal = true">See all</a>
+                </div>
+            </div>
+    
+            <ng-template #noAppointments>
+                <p class="no-history-message">No upcoming appointments.</p>
+            </ng-template>
+        </div>
+    </div>
+    <div class="box">
+      <h3 class="section-title">🩺 Last Appointment</h3>
+    
+      <div *ngIf="medicalHistories.length === 0" class="no-history-message">
+        <p>No medical history yet.</p>
+      </div>
+    
+      <div *ngIf="medicalHistories.length > 0" class="history-list">
+        <div *ngFor="let history of medicalHistories.slice(0, 2)" class="history-card shadow">
+          <div class="history-header">
+            <img [src]="getDoctorImageUrlById(history.doctorId.toString())" alt="Doctor Avatar" class="user-avatar1">
+            <p class="text-lg font-medium text-gray-700">Dr. {{ history.doctorName }}</p>
+            <span class="history-date">{{formatDate1(history.date) }}</span>
+          </div>
+          <div class="cadre">
+            
+          <p class="note">💬 {{ history.note }}</p>
+          </div>
+        </div>
+        <div class="see-all1" *ngIf="medicalHistories.length > 2">
+          <a (click)="showAllMedicalHistories = true">See All</a>
+        </div>
+      </div>
+    </div>
+        <div class="box doctors-in-your-area">
+          <h3 class="section-title text-gray-500 font-sans">📍 Doctors In Your Area</h3>
+          <div class="doctor-list" *ngIf="doctorsInArea.length > 0; else noDoctors">
+            <div *ngFor="let doctor of doctorsInArea" class="doctor-item" (click)="goToDoctorProfile(doctor.id ?? 0)">
+              <img [src]="getDoctorProfileImageUrl(doctor)" alt="Profile Image" />
+              <div class="doctor-info">
+                <h4>Dr. {{ doctor.firstName }} {{ doctor.lastName }}</h4>
+                <p>{{ doctor.specialty }}</p>
+                <p>{{ doctor.address.city }}, {{ doctor.address.state }} - {{ doctor.address.postalCode }}</p>
+              </div>
+            </div>
+          </div>
+          <ng-template #noDoctors>
+            <p class="no-doctors">No doctors found in your area.</p>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
+
+
+<div class="custom-modal" *ngIf="showAppointmentsModal">
+  <div class="modal-backdrop" (click)="closeModal()"></div>
+  <div class="modal-box relative max-h-[80vh] overflow-y-auto p-6 bg-white rounded-lg shadow-lg z-50">
+    <span class="close-icon absolute top-4 right-4 text-xl cursor-pointer" (click)="closeModal()">×</span>
+  <h3 class="section-title text-gray-500 font-sans">Upcoming Appointments</h3>
+
+    <div class="space-y-4">
+      <div class="appointment1 bg-gray-100 p-4 rounded-lg shadow-sm hover:bg-gray-50 transition duration-300"
+        *ngFor="let appt of appointments">
+
+        <div class="flex items-center space-x-3">
+          <div class="green-dot w-3 h-3 rounded-full bg-green-500"></div>
+          <p class="text-lg font-medium text-gray-700">
+            {{ appt.description }} - Dr. {{ getDoctorName(appt.doctorId) }}
+          </p>
+        </div>
+      <p class="text-sm text-gray-700 mt-1">
+        {{ formatDate(appt.date) }} at {{ appt.time }}
+      </p>
+
+
+        <div class="appointment-actions mt-3 flex space-x-4">
+          <button
+            class="cancel-btn bg-red-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-red-600 transition duration-200"
+            (click)="cancelAppointmentClicked(appt)">
+            Cancel
+          </button>
+          <button
+            class="reschedule-btn bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition duration-200"
+            (click)="rescheduleAppointment(appt)">
+            Reschedule
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="custom-modal" *ngIf="showAllMedicalHistories">
+  <div class="modal-backdrop" (click)="closeModal()">
+  </div>
+  <div class="modal-box relative max-h-[80vh] overflow-y-auto p-6 bg-white rounded-lg shadow-lg z-50">
+    <span class="close-icon absolute top-4 right-4 text-xl cursor-pointer"  (click)="showAllMedicalHistories = false">×</span>
+    <h3 class="section-title text-gray-500 font-sans">All Medical History</h3>
+
+    <div class="space-y-4" class="history-list">
+      <div class="appointment1 bg-gray-100 p-4 rounded-lg shadow-sm hover:bg-gray-50 transition duration-300"
+        *ngFor="let history of medicalHistories" class="history-card shadow">
+        <div class="history-header">
+          <img [src]="getDoctorImageUrlById(history.doctorId.toString())" alt="Doctor Avatar" class="user-avatar">
+          <h3 class="doctor-name">{{ history.doctorName }}</h3>
+          <span class="history-date">{{ history.date }} | {{ history.time }}</span>
+        </div>
+        <div class="cadre">
+        <p class="description"><strong>Description:</strong> {{ history.appointmentDescription }}</p>
+        <p class="note">💬 {{ history.note }}</p>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="loading-overlay" *ngIf="isSigningOut">
+    <div class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Signing out...</p>
+    </div>
+</div>
+
+
+<div *ngIf="showConfirmPopup" class="overlayyy">
+  <div class="popuppp">
+    <p>Are you sure you want to cancel this appointment?</p>
+    <div class="buttonsss">
+      <button class="btnnn cancelll" (click)="closePopup()">Nol</button>
+      <button class="btnnn confirmmm" (click)="confirmCancel()">Yes</button>
+    </div>
+  </div>
+</div>

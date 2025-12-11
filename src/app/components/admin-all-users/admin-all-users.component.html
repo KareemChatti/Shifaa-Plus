@@ -1,0 +1,90 @@
+<div class="admin-dashboard">
+    <div class="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/img/shifa.png" alt="Logo">
+      </div>
+      <div class="sidebar-menu">
+        <ul>
+          <li class="active">
+            <a (click)="ViewDashboard()">
+              <div class="icon"></div>
+              Dashboard
+            </a>
+          </li>
+          <hr class="sidebar-divider" />
+          <li>
+            <a (click)="DoctorRequests()">
+              <div class="icon"></div>
+              Doctor Requests
+              
+            </a>
+          </li>
+          <hr class="sidebar-divider" />
+          <li>
+            <a (click) = "viewUsers()">
+              <div class="icon"></div>
+              User Management
+            </a>
+          </li>
+          <hr class="sidebar-divider" />
+          <li>
+            <a (click)="signOut()">
+              <div class="icon"></div>
+              Sign Out
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  
+
+    <div class="main-content">
+
+   
+  
+
+    <div class="tab-switcher">
+      <button [class.active]="activeTab === 'patients'" (click)="activeTab = 'patients'">Patients</button>
+      <button [class.active]="activeTab === 'doctors'" (click)="activeTab = 'doctors'">Doctors</button>
+    </div>
+  
+  
+    <section *ngIf="activeTab === 'patients'" class="tab-content">
+      <div class="grid">
+        <div class="admin-card" *ngFor="let patient of patients">
+          <img [src]="'http://localhost:8888/api/patients/' + patient.id + '/profileImage'" />
+          <h4>{{ patient.firstName }} {{ patient.lastName }}</h4>
+          <button *ngIf="patient.id" (click)="deletePatient(patient.id)">Remove</button>
+        </div>
+   
+      </div>
+    </section>
+
+    <section *ngIf="activeTab === 'doctors'" class="tab-content">
+      <div class="specialities">
+        <button *ngFor="let speciality of specialities" [class.selected]="speciality === selectedSpeciality"
+          (click)="selectSpeciality(speciality)">
+          {{ speciality }}
+        </button>
+      </div>
+  
+      <div class="grid">
+        <div class="admin-card" *ngFor="let doctor of filteredDoctors">
+          <img [src]="'http://localhost:8888/api/doctors/' + doctor.id + '/profile-image'" />
+          <h4>{{ doctor.firstName }} {{ doctor.lastName }}</h4>
+          <p>{{ doctor.speciality }}</p>
+          <button (click)="deleteDoctor(doctor.id)">Remove</button>
+        </div>
+   
+   
+      </div>
+    </section>
+  
+
+    <div *ngIf="isSigningOut" class="loading-overlay">
+      <div class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Signing out...</p>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,117 @@
+<div class="doctor-profile">
+<div class="sidebar">
+    <div class="sidebar-brand">
+        <img src="assets\img\shifaplus.png" alt="Logo">
+    </div>
+    <div class="sidebar-menu">
+        <ul>
+            <li>
+                <svg class="w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                    aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 21">
+                    <path
+                        d="M16.975 11H10V4.025a1 1 0 0 0-1.066-.998 8.5 8.5 0 1 0 9.039 9.039.999.999 0 0 0-1-1.066h.002Z" />
+                    <path
+                        d="M12.5 0c-.157 0-.311.01-.565.027A1 1 0 0 0 11 1.02V10h8.975a1 1 0 0 0 1-.935c.013-.188.028-.374.028-.565A8.51 8.51 0 0 0 12.5 0Z" />
+                </svg>
+                <a (click)="viewDashboard()">
+                    Dashboard
+                </a>
+            </li>
+            <hr class="sidebar-divider" />
+            <li>
+                <svg class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                    xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path
+                        d="M6 2a1 1 0 0 0-1 1v1H5a2 2 0 0 0-2 2v1h14V6a2 2 0 0 0-2-2h-.003V3a1 1 0 1 0-2 0v1H7V3a1 1 0 0 0-1-1Zm11 7H3v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9Zm-2 2v2H5v-2h10Z" />
+                </svg>
+            <a (click)="viewCalendar()">
+                    Calendar
+                </a>
+            </li>
+            <hr class="sidebar-divider" />
+            <li>
+                <svg class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                    aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 18">
+                    <path
+                        d="M14 2a3.963 3.963 0 0 0-1.4.267 6.439 6.439 0 0 1-1.331 6.638A4 4 0 1 0 14 2Zm1 9h-1.264A6.957 6.957 0 0 1 15 15v2a2.97 2.97 0 0 1-.184 1H19a1 1 0 0 0 1-1v-1a5.006 5.006 0 0 0-5-5ZM6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z" />
+                </svg>
+                <a (click)="viewProfile()">
+                    Profile
+                </a>
+            </li>
+            <hr class="sidebar-divider" />
+            <li>
+                <svg class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                    aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 16">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M1 8h11m0 0L8 4m4 4-4 4m4-11h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3" />
+                </svg>
+                <a (click)="signOut()">
+                    Sign Out
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div style="text-align: center; padding: 12px 0; font-size: 12px; color: gray; margin-top: 130%;">
+        <hr class="sidebar-divider" />
+        © 2025–2026
+    </div>
+</div>
+   
+
+
+<div class="calendar-container">
+    <div class="calendar-header calendar-row">
+        <div class="time-cell header-spacer">Time</div>
+        <div *ngFor="let date of getDates()" class="date-cell header-cell">
+            {{ getDayName(date) }} <div class="date">{{ date }}</div>
+        </div>
+    </div>
+
+    <div *ngFor="let time of getTimeSlots()" class="calendar-row">
+        <div class="time-cell time-label">{{ time }}</div>
+        <div *ngFor="let date of getDates()" class="date-cell">
+            <ng-container *ngIf="getSlotForTime(date, time) as slot">
+                <div class="tooltip-wrapper">
+                    <button [disabled]="slot.status !== 'available'" class="slot-button" [ngClass]="{
+            'available': slot.status === 'available',
+            'unavailable': slot.status === 'break',
+            'booked': slot.status === 'booked' || slot.status === 'rescheduled',
+            'passed': slot.status === 'passed' ,
+            'unattended' : slot.status === 'unattended',
+          }">
+                        <span *ngIf="slot.status !== 'break' && slot.status !== 'day off'">
+                            {{ slot.status === 'booked' || slot.status === 'rescheduled' ? 'Booked' : slot.status }}
+                        </span>
+                    </button>
+                    <span class="tooltip-text">
+                    {{
+                    slot.status === 'available' ? 'Available Time' :
+                    slot.status === 'booked' || slot.status === 'rescheduled' ? ('Booked by ' + (slot.patientName || 'Unknown')) :
+                    slot.status === 'break' ? 'Break' :
+                    slot.status === 'passed' ? ('Passed appointment with ' + (slot.patientName || 'Unknown')) :
+                    slot.status === 'unattended' ? ('Unattended appointment with ' + (slot.patientName || 'Unknown')) :
+                    ''
+                    }}
+
+                        <ng-container *ngIf="slot.status === 'booked' || slot.status === 'rescheduled' || slot.status === 'passed' || slot.status === 'unattended' ">
+                            <div class="image-container">
+                                <img [src]="slot.patientImage" alt="Patient Image" width="20" height="20" />
+                            </div>
+                        </ng-container>
+                    </span>
+
+
+
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>
+<div class="loading-overlay" *ngIf="isSigningOut">
+    <div class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Signing out...</p>
+    </div>
+</div>
+</div>

@@ -1,0 +1,104 @@
+<div class="signup-container">
+    <div class="signup-left">
+      <img src="assets/img/shifaplus.png" alt="Logo" class="imageshifaadark">
+      
+      <div class="auth-options">
+        
+        
+        
+        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <input 
+              type="email" 
+              placeholder="your email ..." 
+              class="email-input"
+              formControlName="email">
+            <div *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched" class="error-message">
+              <span *ngIf="signupForm.get('email')?.errors?.['required']">Email is required</span>
+              <span *ngIf="signupForm.get('email')?.errors?.['email']">Please enter a valid email</span>
+            </div>
+          </div>
+    <div class="form-group password-group">
+      <input [type]="showPassword ? 'text' : 'password'" placeholder="Enter your password ..." class="email-input"
+        formControlName="password" />
+      <span class="eye-icon" (click)="togglePasswordVisibility()">
+        <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="black"
+          viewBox="0 0 24 24">
+          <path
+            d="M12 4.5C7 4.5 2.73 8.11 1 12c1.73 3.89 6 7.5 11 7.5s9.27-3.61 11-7.5c-1.73-3.89-6-7.5-11-7.5zm0 13a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg>
+        <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="black"
+          viewBox="0 0 24 24">
+          <path
+            d="M12 6.5c-2.89 0-5.47 1.54-7.25 3.94-.31.45-.3 1.05.03 1.48 1.61 2.16 4.17 3.58 7.22 3.58 2.89 0 5.47-1.54 7.25-3.94.31-.45.3-1.05-.03-1.48C17.39 8.42 14.83 6.5 12 6.5zM2 12c0 .64.12 1.25.34 1.82C3.97 17.23 7.67 20 12 20c1.4 0 2.73-.27 3.96-.75l2.9 2.9 1.41-1.41-18-18L2 4.27l3.19 3.19C3.5 9.22 2 10.5 2 12z" />
+        </svg>
+      </span>
+      <div *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched" class="error-message">
+        <span *ngIf="signupForm.get('password')?.errors?.['required']">Password is required</span>
+        <span *ngIf="signupForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters</span>
+      </div>
+    </div>
+    <div class="form-group password-group">
+      <input [type]="showConfirmPassword ? 'text' : 'password'" placeholder="Confirm password" class="email-input"
+        formControlName="confirmPassword" />
+      <span class="eye-icon" (click)="toggleConfirmPasswordVisibility()">
+        <svg *ngIf="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="black"
+          viewBox="0 0 24 24">
+          <path
+            d="M12 4.5C7 4.5 2.73 8.11 1 12c1.73 3.89 6 7.5 11 7.5s9.27-3.61 11-7.5c-1.73-3.89-6-7.5-11-7.5zm0 13a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg>
+        <svg *ngIf="showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="black"
+          viewBox="0 0 24 24">
+          <path
+            d="M12 6.5c-2.89 0-5.47 1.54-7.25 3.94-.31.45-.3 1.05.03 1.48 1.61 2.16 4.17 3.58 7.22 3.58 2.89 0 5.47-1.54 7.25-3.94.31-.45.3-1.05-.03-1.48C17.39 8.42 14.83 6.5 12 6.5zM2 12c0 .64.12 1.25.34 1.82C3.97 17.23 7.67 20 12 20c1.4 0 2.73-.27 3.96-.75l2.9 2.9 1.41-1.41-18-18L2 4.27l3.19 3.19C3.5 9.22 2 10.5 2 12z" />
+        </svg>
+      </span>
+      <div
+        *ngIf="signupForm.hasError('mismatch') && (signupForm.get('confirmPassword')?.dirty || signupForm.get('confirmPassword')?.touched || signupForm.dirty)"
+        class="error-message">
+        Passwords do not match
+      </div>
+    </div>
+
+          <div *ngIf="errorMessage" class="error-alert">
+            {{ errorMessage }}
+          </div>
+          
+          <button type="submit" class="continue-btn" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Continue</span>
+            <span *ngIf="isLoading">Processing...</span>
+          </button>
+        </form>
+        
+        <p class="terms-text">
+          By proceeding, you agree to the
+          <a href="#" class="terms-link">Terms of Service</a> and 
+          <a href="#" class="privacy-link">Privacy Policy</a>
+        </p>
+      </div>
+      
+      <p class="account-text">
+        Already have an account? 
+        <a href="javascript:void(0)" (click)="navigateToLogin()" class="login-link">Log in</a>
+      </p>
+    </div>
+    
+    <div class="signup-right">
+      <div class="imageshifaa">
+        <img src="assets/img/shifa.png" alt="Logo" />
+      </div>
+      <div class="paragshifaa">
+        <p>Welcome to Shifaa+</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+  </div>
+  
