@@ -1,0 +1,224 @@
+<div class="patient-profile">
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <img src="assets\img\shifaplus.png" alt="Logo">
+        </div>
+        <div class="sidebar-menu">
+            <ul>
+                <li>
+                    <svg class="w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                        aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 21">
+                        <path
+                            d="M16.975 11H10V4.025a1 1 0 0 0-1.066-.998 8.5 8.5 0 1 0 9.039 9.039.999.999 0 0 0-1-1.066h.002Z" />
+                        <path
+                            d="M12.5 0c-.157 0-.311.01-.565.027A1 1 0 0 0 11 1.02V10h8.975a1 1 0 0 0 1-.935c.013-.188.028-.374.028-.565A8.51 8.51 0 0 0 12.5 0Z" />
+                    </svg>
+                    <a (click)="viewDashboard()">
+                        Dashboard
+                    </a>
+                </li>
+                <hr class="sidebar-divider" />
+                <li>
+                    <svg class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                        xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path
+                            d="M6 2a1 1 0 0 0-1 1v1H5a2 2 0 0 0-2 2v1h14V6a2 2 0 0 0-2-2h-.003V3a1 1 0 1 0-2 0v1H7V3a1 1 0 0 0-1-1Zm11 7H3v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9Zm-2 2v2H5v-2h10Z" />
+                    </svg>
+                    <a (click)="viewCalendar()">
+                        Calendar
+                    </a>
+                </li>
+                <hr class="sidebar-divider" />
+                <li>
+                    <svg class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                        aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 18">
+                        <path
+                            d="M14 2a3.963 3.963 0 0 0-1.4.267 6.439 6.439 0 0 1-1.331 6.638A4 4 0 1 0 14 2Zm1 9h-1.264A6.957 6.957 0 0 1 15 15v2a2.97 2.97 0 0 1-.184 1H19a1 1 0 0 0 1-1v-1a5.006 5.006 0 0 0-5-5ZM6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z" />
+                    </svg>
+                    <a (click)="viewProfile()">
+                        Profile
+                    </a>
+                </li>
+                <hr class="sidebar-divider" />
+                <li>
+                    <svg class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                        aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 16">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M1 8h11m0 0L8 4m4 4-4 4m4-11h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3" />
+                    </svg>
+                    <a>
+                        Sign Out
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div style="text-align: center; padding: 12px 0; font-size: 12px; color: gray; margin-top: 130%;">
+            <hr class="sidebar-divider" />
+            © 2025–2026
+        </div>
+        </div>
+
+<div class="navbar">
+    <div class="navbar-profile">
+        <div class="notification-icon-wrapper" (mouseenter)="hovering = true" (mouseleave)="hovering = false">
+            <div class="hover-label" [class.visible]="hovering">
+                Notifications
+            </div>
+            <div class="notification-icon" (click)="openNotificationModal()">
+                🔔
+                <div class="notification-badge" *ngIf="unreadCount > 0">{{ unreadCount }}</div>
+            </div>
+        </div>
+
+        <div *ngIf="newNotification" class="new-notification-box">
+            <div id="toast-default"
+                class="flex items-center w-full max-w-xs p-4 text-gray-500 bg-white rounded-lg shadow-sm dark:text-gray-400 dark:bg-gray-800"
+                role="alert">
+                <div class="toast-icon">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2l4 -4M12 22c5.523 0 10 -4.477 10 -10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10z" />
+                    </svg>
+                    <span class="sr-only">Fire icon</span>
+                </div>
+                <div class="ms-3 text-sm font-normal">You received a new notification!</div>
+                <button type="button"
+                    class="ms-auto -mx-1.5 -my-1.5 bg-white text-gray-400 hover:text-gray-900 rounded-lg focus:ring-2 focus:ring-gray-300 p-1.5 hover:bg-gray-100 inline-flex items-center justify-center h-8 w-8 dark:text-gray-500 dark:hover:text-white dark:bg-gray-800 dark:hover:bg-gray-700"
+                    data-dismiss-target="#toast-default" aria-label="Close">
+                    <span class="sr-only">Close</span>
+                    <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 14 14">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+
+        <div class="notification-sidebar" *ngIf="isModalOpen1">
+            <div class="sidebar-header">
+                <span class="title">📬 My notifications</span>
+                <span class="close-btn" (click)="closeNotificationModal()">&times;</span>
+            </div>
+
+            <ul class="notification-list">
+                <li *ngFor="let notification of notifications" [class.read]="notification.status === 'read'"
+                    class="notification-item">
+
+                    <div class="message">{{ notification.message }}</div>
+
+                    <div class="status">
+                        <span *ngIf="notification.status === 'read'" style="color: #4caf50;">✔</span>
+                        <span>{{ notification.status === 'read' ? 'Read' : 'Unread' }}</span>
+                    </div>
+
+                </li>
+            </ul>
+        </div>
+
+
+        <div class="user-info">
+            <div>
+                <div class="user-name">{{ doctor?.firstName }} {{ doctor?.lastName }}</div>
+                <div class="user-role">Doctor</div>
+            </div>
+        
+                <img [src]="getDoctorImageUrl()" alt="User Avatar" class="user-avatar">
+            </div>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-image">
+                    <img [src]="getPatientImageUrl()" alt="Patient Avatar" class="avatar" />
+                </div>
+                <div class="profile-info">
+                    <h2>{{ patient?.firstName }} {{ patient?.lastName }}</h2>
+                    <p class="patient-id">Patient ID: {{ patient?.id }}</p>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Gender : </span>
+                    <span class="value">{{ patient?.gender }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Age : </span>
+                    <span class="value">{{ age }} years</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Blood Type : </span>
+                    <span class="value">{{ patient?.bloodType === 'DONT_KNOW' ? 'Unknown' : patient?.bloodType }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Phone</span>
+                    <span class="value">{{ patient?.phoneNumber }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Birth Date : </span>
+                    <span class="value">{{ patient?.birthDate | date:'mediumDate' }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Address : </span>
+                    <span class="value">{{ patient?.address?.state }} - {{ patient?.address?.city }} {{ patient?.address?.postalCode }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="info-cards">
+            <div class="info-card">
+                <h4>🌿 Allergies</h4>
+                <ng-container *ngIf="isArrayWithItems(patient?.allergies); else noAllergies">
+                    <ul>
+                        <li *ngFor="let allergy of patient?.allergies">{{ allergy }}</li>
+                    </ul>
+                </ng-container>
+                <ng-template #noAllergies>
+                    <p>No known allergies</p>
+                </ng-template>
+            </div>
+
+            <div class="info-card">
+                <h4>🩺 Chronic Diseases</h4>
+                <ng-container *ngIf="isArrayWithItems(patient?.chronicDiseases); else noDiseases">
+                    <ul>
+                        <li *ngFor="let disease of patient?.chronicDiseases">{{ disease }}</li>
+                    </ul>
+                </ng-container>
+                <ng-template #noDiseases>
+                    <p>No chronic diseases reported</p>
+                </ng-template>
+            </div>
+        </div>
+        <div class="stats-boxes">
+            <div class="stat-card">
+                <h3>{{ passedWithDoctor }}</h3>
+                <p>Appointments with you</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ passedWithSameSpecialty }}</h3>
+                <p>Appointments in {{ doctor?.specialty }}</p>
+            </div>
+        </div>
+        <div class="medical-history-container">
+            <h2 class="section-title">🩺 Medical History</h2>
+            <div *ngIf="medicalHistories.length === 0" class="no-history-message">
+                <p>No medical history available.</p>
+            </div>
+            <div *ngIf="medicalHistories.length > 0" class="history-list">
+                <div *ngFor="let history of medicalHistories" class="history-card">
+                    <div class="history-header">
+                        <img [src]="getDoctorImageUrlById(history.doctorId.toString())" alt="Doctor Avatar" class="user-avatar">
+                        <h3 class="doctor-name">{{ history.doctorName }}   . {{history.doctorSpecialty}} </h3>
+                        <span class="history-date">{{ history.date }} | {{ history.time }}</span>
+                    </div>
+                    <p class="description"><strong>Description:</strong> {{ history.appointmentDescription }}</p>
+                    <p class="note"><strong>Note:</strong> {{ history.note }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

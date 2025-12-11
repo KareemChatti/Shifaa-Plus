@@ -1,0 +1,219 @@
+<div class="isolate custom-background px-6 py-24 sm:py-32 lg:px-8">
+    <div class="floating-image-container">
+        <img src="assets/img/shifaplus.png" alt="Shifa Plus Logo" class="floating-logo">
+    </div>
+    
+    <div class="form-container">
+        <h2>welcome! let's set up your profile </h2>
+        <div class="progress-container">
+            <div class="progress-bar" [style.width.%]="(currentStep /6) * 100"></div>
+        </div>
+
+
+        <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+            <div *ngIf="currentStep === 1" class="form-step">
+                <h5> please fill all fields</h5>
+                <div class="input-group">
+                    <div class="input-container">
+                        <label for="firstName">First Name</label>
+                        <input type="text" formControlName="firstName" id="firstName" placeholder="Enter first name" />
+                        <div *ngIf="patientForm.get('firstName')?.hasError('required') && patientForm.get('firstName')?.touched"
+                            class="error-message">
+                            This field is required.
+                        </div>
+                    </div>
+
+                    <div class="input-container">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" formControlName="lastName" id="lastName" placeholder="Enter last name" />
+                        <div *ngIf="patientForm.get('lastName')?.hasError('required') && patientForm.get('lastName')?.touched"
+                            class="error-message">
+                            This field is required.
+                        </div>
+                    </div>
+                </div>
+                <label for="birthDate">Birth Date</label>
+                <div class="input-containe">
+                    <input type="date" formControlName="birthDate" id="birthDate" />
+                    <div *ngIf="patientForm.get('birthDate')?.hasError('required') && patientForm.get('birthDate')?.touched"
+                        class="error-message">
+                        This field is required.
+                    </div>
+                </div>
+
+                <fieldset>
+                    <label class="gender">Gender</label>
+                    <p class="mt-1 text-sm/6 text-gray-600">Please select your gender.</p>
+                    <div class="mt-6 space-y-6">
+                        <div class="flex items-center gap-x-3" *ngFor="let gender of genders">
+                            <label class="custom-radio-label">
+                                <input [id]="'gender-' + gender.toLowerCase()" name="gender" type="radio"
+                                    formControlName="gender" [value]="gender">
+                                <span class="custom-radio"></span>
+                                {{ gender }}
+                            </label>
+                        </div>
+                    </div>
+                    <div *ngIf="patientForm.get('gender')?.hasError('required') && patientForm.get('gender')?.touched"
+                        class="error-message text-red-500 text-sm">
+                        This field is required.
+                    </div>
+                </fieldset>
+            </div>
+            <div *ngIf="currentStep === 2" class="form-step">
+                <h5>Please fill all fields</h5>
+                <label for="phoneNumber">Phone Number</label>
+                <div class="input-contain">
+                    <div class="phone-prefix">
+                        <span>+216</span>
+                    </div>
+                    <input type="text" formControlName="phoneNumber" id="phoneNumber" placeholder="00 000 000"
+                        maxlength="10" (input)="formatPhoneNumber($event)" />
+                    <div *ngIf="patientForm.get('phoneNumber')?.hasError('required') && patientForm.get('phoneNumber')?.touched"
+                        class="error-message">
+                        *
+                    </div>
+                </div>
+                <div formGroupName="address">
+                        <div class="input-group">
+                            <div class="input-container">
+                        <label for="state">state</label>
+                        
+                            <div class="input-contain">
+                            <select formControlName="state" id="state">
+                                <option *ngFor="let state of states" [value]="state">{{ state }}</option>
+                            </select>
+                            <div *ngIf="patientForm.get('state')?.hasError('required') && patientForm.get('state')?.touched"
+                                class="error-message">
+                                This field is required.
+                            </div>
+                                </div>
+                        </div>
+               
+                        <div class="input-container">
+                            <label for="city">City</label>
+                            <input id="city" formControlName="city" type="text" placeholder="Enter city" />
+                            <div *ngIf="patientForm.get('city')?.hasError('required') && patientForm.get('city')?.touched"
+                                class="error-message">
+                                This field is required.
+                            </div>
+                        </div>
+                        <div class="input-container">
+                            <label for="postalCode">Postal Code</label>
+                            <input id="postalCode" formControlName="postalCode" type="text" placeholder="0000"
+                                maxlength="4" (input)="formatPostalCode($event)" />
+                            <div *ngIf="patientForm.get('postalCode')?.hasError('required') && patientForm.get('postalCode')?.touched"
+                                class="error-message">
+                                This field is required.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="currentStep === 3" class="form-step">
+                <h6> What's you're blood type ?</h6>
+                <label for="bloodType">Blood Type</label>
+                <div class="input-containe">
+                    <select formControlName="bloodType" id="bloodType">
+                        <option *ngFor="let blood of bloodTypes" [value]="blood">{{ blood }}</option>
+                    </select>
+                    <div *ngIf="patientForm.get('bloodType')?.hasError('required') && patientForm.get('bloodType')?.touched"
+                        class="error-message">
+                        This field is required.
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="currentStep === 4" class="form-step">
+                <fieldset formArrayName="allergies">
+                    <h6> do you have any allergies ?</h6>
+
+                    <div *ngFor="let allergyCtrl of allergies.controls; let i = index"
+                        class="flex items-center gap-2 mt-2">
+                        <input type="text" class="form-input" [formControlName]="i" placeholder="Enter an allergy">
+                        <button type="button" class="btn btn-success" (click)="confirmAllergy(i)">
+                            ✔️
+                        </button>
+                        <button type="button" class="btn btn-danger" (click)="removeAllergy(i)">
+                            ❌
+                        </button>
+                    </div>
+                    <label class="b1" (click)="addAllergy()">+ Add Allergy</label>
+                    <div class="output-box mt-4" *ngIf="confirmedAllergies.length">
+                        <p class="text-sm font-medium text-gray-600">Confirmed Allergies:</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span *ngFor="let allergy of confirmedAllergies; let j = index" class="pill">
+                                {{ allergy }}
+                                <i class="fa-solid fa-xmark cursor-pointer" (click)="removeConfirmedAllergy(j)"></i>
+                            </span>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div *ngIf="currentStep === 5" class="form-step">
+                <fieldset formArrayName="chronicDiseases">
+                    <h6> Do you have any Chronic Diseases ?</h6>
+
+                    <div *ngFor="let diseaseCtrl of chronicDiseases.controls; let i = index"
+                        class="flex items-center gap-2 mt-2">
+                        <input type="text" class="form-input" [formControlName]="i"
+                            placeholder="Enter a chronic disease">
+                        <button type="button" class="btn btn-success" (click)="confirmChronicDisease(i)">
+                            ✔️
+                        </button>
+                        <button type="button" class="btn btn-danger" (click)="removeChronicDisease(i)">
+                            ❌
+                        </button>
+                    </div>
+
+                    <label type="button" class="b1" (click)="addChronicDisease()">+ Add Disease</label>
+                    <div class="output-box mt-4" *ngIf="confirmedChronicDiseases.length">
+                        <p class="text-sm font-medium text-gray-600">Confirmed Chronic Diseases:</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span *ngFor="let disease of confirmedChronicDiseases; let j = index" class="pill">
+                                {{ disease }}
+                                <i class="fa-solid fa-xmark cursor-pointer"
+                                    (click)="removeConfirmedChronicDisease(j)"></i>
+                            </span>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div *ngIf="currentStep === 6" class="form-step">
+                <h6>Upload a profile picture</h6>
+                <label for="profileImage">Profile Image</label>
+                <div class="mt-4 flex items-center gap-x-4">
+                    <img *ngIf="profileImage" [src]="profileImage" alt="Profile Image"
+                        class="h-20 w-20 rounded-full object-cover" />
+                    <svg *ngIf="!profileImage" class="h-12 w-12 text-navy-400" viewBox="0 0 24 24" fill="currentColor"
+                        aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M18.685 19.097A9.723 9.723 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 0 0 3.065 7.097A9.716 9.716 0 0 0 12 21.75a9.716 9.716 0 0 0 6.685-2.653Zm-12.54-1.285A7.486 7.486 0 0 1 12 15a7.486 7.486 0 0 1 5.855 2.812A8.224 8.224 0 0 1 12 20.25a8.224 8.224 0 0 1-5.855-2.438ZM15.75 9a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <input type="file" id="profileImage" (change)="onFileSelected($event)" class="hidden" #fileInput />
+                    <div class="flex flex-col">
+                        <button type="button" (click)="fileInput.click()" class="change-photo-btn">
+                            <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="#28e4c4"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828L18 10.828M7 7h.01" />
+                            </svg>
+                            Upload Photo
+                        </button>
+                          
+                      
+
+                    </div>
+                    <div class="mt-2 text-sm text-gray-500">Accepted formats: JPG, PNG, GIF</div>
+                </div>
+            </div>
+            <div class="buttons">
+                <button *ngIf="currentStep > 1" type="button" (click)="prevStep()">Previous</button>
+                <button *ngIf="currentStep < 6" type="button" [disabled]="!isStepValid()"
+                    (click)="nextStep()">Next</button>
+                <button *ngIf="currentStep === 6" type="submit" [disabled]="!patientForm.valid">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>

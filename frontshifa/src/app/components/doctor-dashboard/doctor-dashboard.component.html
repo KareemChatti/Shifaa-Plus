@@ -1,0 +1,472 @@
+<div class="doctor-profile">
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <img src="assets\img\shifaplus.png" alt="Logo">
+        </div>
+        <div class="sidebar-menu">
+            <ul>
+                <li>
+                    <svg class="w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                        aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 21">
+                        <path
+                            d="M16.975 11H10V4.025a1 1 0 0 0-1.066-.998 8.5 8.5 0 1 0 9.039 9.039.999.999 0 0 0-1-1.066h.002Z" />
+                        <path
+                            d="M12.5 0c-.157 0-.311.01-.565.027A1 1 0 0 0 11 1.02V10h8.975a1 1 0 0 0 1-.935c.013-.188.028-.374.028-.565A8.51 8.51 0 0 0 12.5 0Z" />
+                    </svg>
+                    <a (click)="viewDashboard()">
+                        Dashboard
+                    </a>
+                </li>
+                <hr class="sidebar-divider" />
+                <li>
+                    <svg class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                        xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path
+                            d="M6 2a1 1 0 0 0-1 1v1H5a2 2 0 0 0-2 2v1h14V6a2 2 0 0 0-2-2h-.003V3a1 1 0 1 0-2 0v1H7V3a1 1 0 0 0-1-1Zm11 7H3v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9Zm-2 2v2H5v-2h10Z" />
+                    </svg>
+                    <a  (click)="viewCalendar()" >
+                        Calendar
+                    </a>
+                </li>
+                <hr class="sidebar-divider" />
+                <li>
+                    <svg class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                        aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 18">
+                        <path
+                            d="M14 2a3.963 3.963 0 0 0-1.4.267 6.439 6.439 0 0 1-1.331 6.638A4 4 0 1 0 14 2Zm1 9h-1.264A6.957 6.957 0 0 1 15 15v2a2.97 2.97 0 0 1-.184 1H19a1 1 0 0 0 1-1v-1a5.006 5.006 0 0 0-5-5ZM6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z" />
+                    </svg>
+                    <a (click)="viewProfile()">
+                        Profile
+                    </a>
+                </li>
+                <hr class="sidebar-divider" />
+                <li>
+                    <svg class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                        aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 16">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M1 8h11m0 0L8 4m4 4-4 4m4-11h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3" />
+                    </svg>
+                    <a (click)="signOut()">
+                        Sign Out
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div style="text-align: center; padding: 12px 0; font-size: 12px; color: gray; margin-top: 130%;">
+            <hr class="sidebar-divider" />
+            © 2025–2026
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="navbar-profile">
+    <div class="notification-icon-wrapper" (mouseenter)="hovering = true" (mouseleave)="hovering = false">
+    
+        <div class="hover-label" [class.visible]="hovering">
+            Notifications
+        </div>
+    
+        <div class="notification-icon" (click)="openNotificationModal()">
+            🔔
+            <div class="notification-badge" *ngIf="unreadCount > 0">{{ unreadCount }}</div>
+        </div>
+    </div>
+
+
+    <div *ngIf="newNotification" class="new-notification-box">
+    <div id="toast-default"
+        class="flex items-center w-full max-w-xs p-4 text-gray-500 bg-white rounded-lg shadow-sm dark:text-gray-400 dark:bg-gray-800"
+        role="alert">
+        <div class="toast-icon">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2l4 -4M12 22c5.523 0 10 -4.477 10 -10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10z" />
+              </svg>
+            <span class="sr-only">Fire icon</span>
+        </div>
+        <div class="ms-3 text-sm font-normal">You received a new notification!</div>
+        <button type="button"
+            class="ms-auto -mx-1.5 -my-1.5 bg-white text-gray-400 hover:text-gray-900 rounded-lg focus:ring-2 focus:ring-gray-300 p-1.5 hover:bg-gray-100 inline-flex items-center justify-center h-8 w-8 dark:text-gray-500 dark:hover:text-white dark:bg-gray-800 dark:hover:bg-gray-700"
+            data-dismiss-target="#toast-default" aria-label="Close">
+            <span class="sr-only">Close</span>
+            <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+            </svg>
+        </button>
+    </div>
+
+    </div>
+
+    <div class="notification-sidebar" *ngIf="isModalOpen1">
+        <div class="sidebar-header">
+          <span class="title">📬 My notifications</span>
+          <span class="close-btn" (click)="closeNotificationModal()">&times;</span>
+        </div>
+      
+        <ul class="notification-list">
+          <li *ngFor="let notification of notifications" 
+              [class.read]="notification.status === 'read'" 
+              class="notification-item">
+              
+            <div class="message">{{ notification.message }}</div>
+            
+            <div class="status">
+              <span *ngIf="notification.status === 'read'" style="color: #4caf50;">✔</span>
+              <span>{{ notification.status === 'read' ? 'Read' : 'Unread' }}</span>
+            </div>
+            
+          </li>
+        </ul>
+      </div>
+      
+
+            <div class="user-info">
+                <div>
+                    <div class="user-name">{{ doctor?.firstName }} {{ doctor?.lastName }}</div>
+                    <div class="user-role">Doctor</div>
+                </div>
+                <img [src]="getProfileImageUrl()" alt="User Avatar" class="user-avatar">
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="h-20"></div>
+
+
+        <div *ngIf="showScheduleReminder"
+        class="mt-16 bg-red-100/80 border-l-4 border-red-500 text-red-800 p-4 rounded-lg shadow-md">
+     <p class="flex items-center justify-between text-sm md:text-base">
+       <span>🕒 You haven't set your weekly schedule yet.</span>
+       <button class="ml-4 text-blue-600 hover:underline font-medium" (click)="openScheduleModal()">
+         Set it up now
+       </button>
+     </p>
+   </div>
+   
+        <div *ngIf="!showScheduleReminder" >
+            <div class="relative mb-8">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-800 rounded-md"></div> 
+                <div class="relative py-8 px-6 text-white"> 
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h1 class="text-4xl font-bold mb-2">Welcome back, Dr. {{ doctor?.lastName }}</h1>
+                            <p class="text-blue-100">Here's what's happening with your practice today</p>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div class="text-right">
+                                <p class="text-blue-100">Today's Date</p>
+                                <p class="text-xl font-semibold">{{ todayName }}</p>
+                            </div>
+                            <div class="w-16 h-16 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+              
+              
+              
+        <div class="h-5"></div>
+     
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div
+                class="bg-white rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-transform duration-200 hover:-translate-y-1">
+                <div class="p-8">
+                    <div class="flex items-center justify-between gap-6">
+                        <div>
+                            <p class="text-sm text-gray-500">Today's Appointments</p>
+                            <h3 class="text-3xl font-semibold text-gray-800 mt-1">{{ bookedAppointments.length }}</h3>
+                        </div>
+                        <div class="p-4 bg-blue-100 rounded-lg">
+                            <svg class="w-7 h-7 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div
+                class="bg-white rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-transform duration-200 hover:-translate-y-1">
+                <div class="p-8">
+                    <div class="flex items-center justify-between gap-6">
+                        <div>
+                            <p class="text-sm text-gray-500">Average Rating</p>
+                            <h3 class="text-3xl font-semibold text-gray-800 mt-1">  {{ averageRating }}/5</h3>
+                        </div>
+                        <div class="p-4 bg-yellow-100 rounded-lg">
+                            <svg class="w-7 h-7 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div
+                class="bg-white rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-transform duration-200 hover:-translate-y-1">
+                <div class="p-8">
+                    <div class="flex items-center justify-between gap-6">
+                        <div>
+                            <p class="text-sm text-gray-500">Total Reviews</p>
+                            <h3 class="text-3xl font-semibold text-gray-800 mt-1">{{ totalRatings }}</h3>
+                        </div>
+                        <div class="p-4 bg-green-100 rounded-lg">
+                            <svg class="w-7 h-7 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div
+                class="bg-white rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-transform duration-200 hover:-translate-y-1">
+                <div class="p-8">
+                    <div class="flex items-center justify-between gap-6">
+                        <div>
+                            <p class="text-sm text-gray-500">Today's Status</p>
+                            <h3 class="text-3xl font-semibold text-gray-800 mt-1">{{ isWorkingToday() ? 'Working' : 'Day Off' }}
+                            </h3>
+                        </div>
+                        <div class="p-4 bg-purple-100 rounded-lg">
+                            <svg class="w-7 h-7 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="noScheduleYet">
+            <div class="schedule-card">
+                <h3>⚠️ No Schedule yet</h3>
+                <p>You have no schedule set yet. Would you like to set it up now?</p>
+                <button class="update-btn" (click)="openScheduleModal()">Set up Schedule</button>
+            </div>
+        </div>
+        <div *ngIf="!noScheduleYet">
+            <div class="schedule-card">
+                <h3>📆 {{ todayName }}'s Schedule</h3>
+
+                <div *ngIf="isWorkingToday(); else dayOff">
+                    <p *ngIf="todaySchedule?.slot1?.startTime && todaySchedule?.slot1?.endTime">
+                        🕒 Slot 1: {{ todaySchedule.slot1.startTime }} → {{ todaySchedule.slot1.endTime }}
+                    </p>
+                    <p *ngIf="todaySchedule?.slot2?.startTime && todaySchedule?.slot2?.endTime">
+                        ⏰ Slot 2: {{ todaySchedule.slot2.startTime }} → {{ todaySchedule.slot2.endTime }}
+                    </p>
+                    <p class="status1">✅ You're working today!</p>
+                </div>
+
+                <ng-template #dayOff>
+                    <p class="status1">🛌 It's your day off!</p>
+                </ng-template>
+
+                <button class="update-btn" (click)="openUpdateSchedule()">🛠 Update Schedule</button>
+            </div>
+        </div>
+        <div class="raters">
+            <div class="flex items-center mb-2">
+                <ng-container *ngFor="let star of [1, 2, 3, 4, 5]; let i = index">
+                    <svg class="w-4 h-4 me-1" [ngClass]="{
+               'text-yellow-300': i < averageRating,
+               'text-gray-300 dark:text-gray-500': i >= averageRating
+             }" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 20">
+                        <path
+                            d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z" />
+                    </svg>
+                </ng-container>
+                <p class="ms-1 text-sm font-medium text-gray-500 dark:text-gray-400">{{ averageRating }}</p>
+                <p class="ms-1 text-sm font-medium text-gray-500 dark:text-gray-400">out of</p>
+                <p class="ms-1 text-sm font-medium text-gray-500 dark:text-gray-400">5</p>
+            </div>
+
+            <p class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ totalRatings }} global ratings</p>
+
+            <div *ngFor="let star of [5, 4, 3, 2, 1]" class="flex items-center mt-4">
+                <p class="text-sm font-medium text-gray-600 dark:text-gray-500 hover:underline">{{ star }}
+                    star</p>
+        <div class="w-3/4 h-4 mx-1 bg-gray-200 rounded-sm dark:bg-gray-700">
+            <div class="h-4 bg-yellow-300 rounded-sm" [style.width.%]="ratingPercentages[star]"></div>
+        </div>
+
+
+                <span class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ ratingPercentages[star] }}%</span>
+            </div>
+        </div>
+
+
+   
+
+    
+        <div class="appointment-box3">
+            <h3>Booked Appointments</h3>
+            <div *ngIf="bookedAppointments.length > 0; else noAppointments">
+                <ul>
+                    <li *ngFor="let appt of bookedAppointments" (click)="onAppointmentClick(appt)">
+                        <div class="appointment-card">
+                            <img [src]="getProfileImageUrlpatient(appt.patientId)" alt="Profile Image" class="patient-image">
+                         <div class="patient-details1">
+                                <h3>{{ patientDataMap[appt.patientId]?.firstName }} {{ patientDataMap[appt.patientId]?.lastName}} </h3>
+                        <p>{{ appt.date }} at {{ appt.time }}</p>
+                             </div>
+                        <div class="appointment-description"><p><strong>{{ appt.description }}</strong></p></div>
+                          
+                            <div class="cancel-button-wrapper">
+                                <button
+                                    (click)="cancelAppointment(appt.patientId, doctorId); $event.stopPropagation()">X</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <ng-template #noAppointments>
+                <p>No booked appointments yet.</p>
+            </ng-template>
+        </div>
+        
+<div class="appointment-box2">
+    <h2>Past Appointments</h2>
+    <div *ngIf="passedAppointments.length === 0">
+        <p>No passed appointments yet.</p>
+    </div>
+
+    <div *ngFor="let appointment of passedAppointments">
+        <div class="appointment-card1">
+            <div class="appointment-header1">
+                <img [src]="getProfileImageUrlpatient(appointment.patientId)" alt="Profile Image" class="patient-image"
+                    (click)="onAppointmentClick(appointment)">
+                <div class="patient-details1">
+                    <h3 (click)="onAppointmentClick(appointment)">{{ appointment.patientName }}</h3>
+                    <p>{{ appointment.date }} at {{ appointment.time }}</p>
+                </div>
+                <div class="appointment-description1">
+                    <p><strong>{{ appointment.description }}</strong></p>
+                </div>
+            </div>
+            <div class="note-section1">
+                <textarea [(ngModel)]="appointment.note" placeholder="Add your note here..."></textarea>
+                <button (click)="addNoteToAppointment(appointment.appointmentId, appointment.note)">🗸</button>
+            </div>
+            <div class="unattended-section">
+                <button (click)="markAsUnattended(appointment)">Mark as Unattended</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal-cont">
+    <h5>Reviews</h5>
+  
+    <div 
+      [ngClass]="{ 'overflow-y-auto': allReviews.length > 4 }" 
+      [ngStyle]="{ 'max-height': allReviews.length > 4 ? '300px' : 'auto' }"
+      class="space-y-4 pr-2"
+    >
+      <div *ngFor="let review of allReviews" class="review-box">
+        <div class="rating">
+          ⭐ <strong>{{ review.rating | number:'1.2-2' }}</strong>
+              <p class="review-text">
+                  {{ review.feedback }}
+              </p>
+          </div>
+        <p class="review-author">
+          {{ review.patient?.firstName }} {{ review.patient?.lastName }}
+          <span *ngIf="review.createdAt"> • {{ review.createdAt | date:'medium' }}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+    </div>
+</div>
+
+
+<div class="patient-profile">
+    <div class="loading-overlay" *ngIf="isSigningOut">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Signing out...</p>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="modal" [ngClass]="{'show': showScheduleModal}">
+    <div class="modal-content">
+        <h2>Set Weekly Schedule</h2>
+        <p>Select your working days and specify the hours for each day</p>
+
+        <form (ngSubmit)="saveSchedule()">
+            <div class="slot-labels">
+                <span>Slot 1</span>
+                <span>Slot 2</span>
+            </div>
+
+            <div *ngFor="let day of weekDays; let i = index" class="day-row">
+                <div class="day-name">
+                    {{ day }}
+                </div>
+
+                <label for="day{{i}}" class="toggle-wrapper">
+                    <input type="checkbox" [(ngModel)]="schedule[i].active" name="day{{i}}" id="day{{i}}"
+                        class="sr-only peer" />
+                    <div class="toggle peer-checked:bg-gray-500"></div>
+                </label>
+
+                <div class="slots">
+                    <div class="floating-time-input">
+                        <input type="time" [(ngModel)]="schedule[i].slot1.startTime" name="slot1Start{{i}}"
+                            id="slot1Start{{i}}" [disabled]="!schedule[i].active" required />
+                        <label for="slot1Start{{i}}">Start</label>
+                    </div>
+                    <div class="floating-time-input">
+                        <input type="time" [(ngModel)]="schedule[i].slot1.endTime" name="slot1End{{i}}"
+                            id="slot1End{{i}}" [disabled]="!schedule[i].active" required />
+                        <label for="slot1End{{i}}">End</label>
+                    </div>
+                    <div class="floating-time-input">
+                        <input type="time" [(ngModel)]="schedule[i].slot2.startTime" name="slot2Start{{i}}"
+                            id="slot2Start{{i}}" [disabled]="!schedule[i].active" required />
+                        <label for="slot2Start{{i}}">Start</label>
+                    </div>
+                    <div class="floating-time-input">
+                        <input type="time" [(ngModel)]="schedule[i].slot2.endTime" name="slot2End{{i}}"
+                            id="slot2End{{i}}" [disabled]="!schedule[i].active" required />
+                        <label for="slot2End{{i}}">End</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="consultation-duration">
+                <label for="consultationDuration">Consultation Duration:</label>
+                <input type="number" [(ngModel)]="consultationDuration" name="consultationDuration"
+                    id="consultationDuration" required class="duration-input" />
+            </div>
+
+            <p class="repeat-info">
+                This schedule will repeat every week starting from {{ todayFormatted }}.
+            </p>
+
+            <div class="form-buttons">
+                <button type="button" (click)="closeModal()">Cancel</button>
+                <button type="submit">Save</button>
+            </div>
+        </form>
+    </div>
+</div>

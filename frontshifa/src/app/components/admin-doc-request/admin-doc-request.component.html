@@ -1,0 +1,66 @@
+<div class="admin-dashboard">
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <img src="assets/img/shifa.png" alt="Logo">
+    </div>
+    <div class="sidebar-menu">
+      <ul>
+        <li class="active">
+          <a (click)="viewDashboard()">
+            <div class="icon"></div>
+            Dashboard
+          </a>
+        </li>
+        <hr class="sidebar-divider" />
+        <li>
+          <a (click)="DoctorRequests()">
+            <div class="icon"></div>
+            Doctor Requests
+          </a>
+        </li>
+        <hr class="sidebar-divider" />
+        <li>
+          <a (click)="viewUsers()">
+            <div class="icon"></div>
+            User Management
+          </a>
+        </li>
+        <hr class="sidebar-divider" />
+        <li>
+          <a (click)="signOut()">
+            <div class="icon"></div>
+            Sign Out
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="main-content">
+    <div class="navbar">
+    </div>
+    <div class="content-area">
+      <h2>Pending Doctor Requests</h2>
+      <div *ngIf="isLoading">
+        Loading doctor requests...
+      </div>
+      <div *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+      <div class="doctor-requests" *ngIf="!isLoading && pendingDoctors.length > 0">
+        <div *ngFor="let doctor of pendingDoctors" class="doctor-card" (click)="openDoctorDetail(doctor)">
+          <h3>🧑‍⚕️ {{ doctor.firstName }} {{ doctor.lastName }}</h3>
+          <p>Specialty: {{ doctor.specialty }}</p>
+        </div>
+      </div>
+      <div *ngIf="!isLoading && pendingDoctors.length === 0">
+        <p>No pending doctor requests at the moment.</p>
+      </div>
+    </div>
+  </div>
+  <div class="loading-overlay" *ngIf="isSigningOut">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Signing out...</p>
+    </div>
+  </div>
+</div>

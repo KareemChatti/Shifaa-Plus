@@ -1,0 +1,270 @@
+<div class="patient-profile">
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <img src="assets\img\shifaplus.png" alt="Logo">
+        </div>
+        <div class="sidebar-menu">
+            <ul>
+                <li>
+                    <svg class="w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                        aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 21">
+                        <path
+                            d="M16.975 11H10V4.025a1 1 0 0 0-1.066-.998 8.5 8.5 0 1 0 9.039 9.039.999.999 0 0 0-1-1.066h.002Z" />
+                        <path
+                            d="M12.5 0c-.157 0-.311.01-.565.027A1 1 0 0 0 11 1.02V10h8.975a1 1 0 0 0 1-.935c.013-.188.028-.374.028-.565A8.51 8.51 0 0 0 12.5 0Z" />
+                    </svg>
+                    <a (click)="viewDashboard()">
+                        Dashboard
+                    </a>
+                </li>
+                <hr class="sidebar-divider" />
+                <li>
+                    <svg class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                        aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 18">
+                        <path
+                            d="M14 2a3.963 3.963 0 0 0-1.4.267 6.439 6.439 0 0 1-1.331 6.638A4 4 0 1 0 14 2Zm1 9h-1.264A6.957 6.957 0 0 1 15 15v2a2.97 2.97 0 0 1-.184 1H19a1 1 0 0 0 1-1v-1a5.006 5.006 0 0 0-5-5ZM6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z" />
+                    </svg>
+                    <a (click)="viewProfile()">
+                        Profile
+                    </a>
+                </li>
+                <hr class="sidebar-divider" />
+                <li>
+                    <svg class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"
+                        aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 16">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M1 8h11m0 0L8 4m4 4-4 4m4-11h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3" />
+                    </svg>
+                    <a (click)="signOut()">
+                        Sign Out
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div style="text-align: center; padding: 12px 0; font-size: 12px; color: gray; margin-top: 130%;">
+            <hr class="sidebar-divider" />
+            © 2025–2026
+        </div>
+    </div>
+    <div class="navbar">
+        <div class="navbar-profile">
+            <div class="user-info">
+                <div>
+                    <div class="user-name">{{ patient?.firstName }} {{ patient?.lastName }}</div>
+                    <div class="user-role">Patient</div>
+                </div>
+                <img [src]="getProfileImageUrl()" alt="User Avatar" class="user-avatar">
+            </div>
+        </div>
+    </div>
+
+    <div class="min-h-screen">
+        <div *ngIf="!isEditing" class="profile-card w-full max-w-full bg-white">
+            <div class="min-h-screen max-w-full bg-white-900 text-black flex flex-col items-center py-5 px-4">
+                <div class="w-full max-w-full bg-white p-6 rounded-lg">
+                    <div class="flex-col items-right py-10 px-6">
+                        <h2 class="text-xl font-semibold text-black">Personal Information</h2>
+                        <p class="text-gray-600 text-sm">Update your information.</p>
+                        <form [formGroup]="patientForm" (ngSubmit)="onSaveProfile()" class="profile-form">
+                            <div class="flex items-center gap-4 mt-4">
+                                <div class="profile-image">
+                                    <img [src]="imagePreviewUrl || getProfileImageUrl()" alt="Profile Image"
+                                        (click)="fileInput.click()" />
+                                    <input type="file" id="profileImageInput" (change)="onFileSelected($event)"
+                                        class="hidden" #fileInput />
+                                </div>
+                                <div>
+                                    <button type="button" (click)="fileInput.click()" class="text-blue-500">Change
+                                        avatar</button>
+                                    <p class="text-gray-600 text-xs mt-1">JPG, GIF or PNG. 1MB max.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-6 mt-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-black">First Name</label>
+                                    <input type="text"
+                                        class="w-full bg-white text-black border border-dark rounded p-2 mt-1"
+                                        formControlName="firstName">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-black">Last Name</label>
+                                    <input type="text"
+                                        class="w-full bg-white text-black border border-dark rounded p-2 mt-1"
+                                        formControlName="lastName">
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <label class="block text-sm font-medium text-black">Phone Number</label>
+                                <div class="phone-prefix"></div>
+                                <input type="text" formControlName="phoneNumber" id="phoneNumber"
+                                    placeholder="00 000 000" maxlength="10" (input)="formatPhoneNumber($event)"
+                                    class="w-full bg-white text-black border border-dark rounded p-2 mt-1" />
+                                <p class="text-xs text-gray-600">Format: 8-digit code.</p>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-6 mt-6" formGroupName="address">
+                                <div>
+                                    <label class="block text-sm font-medium text-black">State</label>
+                                    <select class="w-full bg-white text-black border border-dark rounded p-2 mt-1"
+                                        formControlName="state">
+                                        <option *ngFor="let state of states" [value]="state">{{ state }}</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-black">City</label>
+                                    <input type="text"
+                                        class="w-full bg-white text-black border border-dark rounded p-2 mt-1"
+                                        formControlName="city">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-black">Postal Code</label>
+                                    <input type="text"
+                                        class="w-full bg-white text-black border border-dark rounded p-2 mt-1"
+                                        formControlName="postalCode" id="postalCode" placeholder="0000" maxlength="4"
+                                        (input)="formatPostalCode($event)" />
+                                    <p class="text-xs text-gray-600">Format: 4-digit code.</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <label class="block text-sm font-medium text-black">Blood Type</label>
+                                <select class="w-full bg-white text-black border border-dark rounded p-2 mt-1"
+                                    formControlName="bloodType">
+                                    <option *ngFor="let blood of bloodTypes" [value]="blood">{{ blood }}</option>
+                                </select>
+                            </div>
+
+                            <fieldset formArrayName="allergies">
+                                <h6>Update allergies?</h6>
+                                <div *ngIf="showAllergyInput" class="flex items-center gap-2 mt-2">
+                                    <input type="text" class="form-input" [formControl]="newAllergy"
+                                        placeholder="Enter a allergy">
+                                    <button type="button" class="btn btn-success" (click)="confirmAllergy()">✔️</button>
+                                    <button type="button" class="btn btn-danger"
+                                        (click)="cancelAddingAllergy()">❌</button>
+                                </div>
+                                <label class="b1" *ngIf="!showAllergyInput" (click)="addAllergy()">+ Add Allergy</label>
+                                <div class="output-box mt-4" *ngIf="confirmedAllergies.length">
+                                    <p class="text-sm font-medium text-gray-600">Confirmed Allergies:</p>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span *ngFor="let allergy of confirmedAllergies; let j = index" class="pill">
+                                            {{ allergy }}
+                                            <i 
+                                                (click)="removeConfirmedAllergy(j)">❌</i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <fieldset formArrayName="chronicDiseases">
+                                <h6>Update diseases?</h6>
+                                <div *ngIf="showChronicDiseaseInput" class="flex items-center gap-2 mt-2">
+                                    <input type="text" class="form-input" [formControl]="newDisease"
+                                        placeholder="Enter a chronic disease">
+                                    <button type="button" class="btn btn-success"
+                                        (click)="confirmChronicDisease()">✔️</button>
+                                    <button type="button" class="btn btn-danger"
+                                        (click)="cancelAddingDisease()">❌</button>
+                                </div>
+                                <label class="b1" *ngIf="!showChronicDiseaseInput" (click)="addChronicDisease()">+ Add
+                                    Disease</label>
+                                <div class="output-box mt-4" *ngIf="confirmedChronicDiseases.length">
+                                    <p class="text-sm font-medium text-gray-600">Confirmed Chronic Diseases:</p>
+                                    <div class="flex flex-wrap gap-2 mt-2">
+                                        <span *ngFor="let disease of confirmedChronicDiseases; let j = index"
+                                            class="pill">
+                                            {{ disease }}
+                                            <i 
+                                                (click)="removeConfirmedChronicDisease(j)">❌</i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <div class="mt-6">
+                                <button
+                                    class="bg-indigo-500 hover:bg-indigo-400 text-white py-2 px-4 rounded w-full">Save</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="w-full max-w-full bg-white p-6 rounded-lg mt-10">
+                        <h2 class="text-xl font-semibold text-black">Change Password</h2>
+                        <p class="text-gray-600 text-sm">Update your password associated with your account.</p>
+                      
+                        <form [formGroup]="passwordForm" (ngSubmit)="onPasswordSubmit()">
+                          <div class="mt-4">
+                            <label class="block text-sm font-medium text-black">Current Password</label>
+                            <input 
+                              type="password" 
+                              formControlName="currentPassword"
+                              class="w-full bg-white text-black border border-dark rounded p-2 mt-1"
+                              [class.border-red-500]="passwordForm.get('currentPassword')?.invalid && passwordForm.get('currentPassword')?.touched">
+                            <small *ngIf="passwordForm.get('currentPassword')?.hasError('required') && passwordForm.get('currentPassword')?.touched" 
+                                   class="text-red-500 text-xs">
+                              Current password is required
+                            </small>
+                          </div>
+                          <div class="mt-4">
+                            <label class="block text-sm font-medium text-black">New Password</label>
+                            <input 
+                              type="password" 
+                              formControlName="newPassword"
+                              class="w-full bg-white text-black border border-dark rounded p-2 mt-1"
+                              [class.border-red-500]="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched">
+                            <small *ngIf="passwordForm.get('newPassword')?.hasError('required') && passwordForm.get('newPassword')?.touched" 
+                                   class="text-red-500 text-xs">
+                              New password is required
+                            </small>
+                            <small *ngIf="passwordForm.get('newPassword')?.hasError('minlength') && passwordForm.get('newPassword')?.touched" 
+                                   class="text-red-500 text-xs">
+                              Password must be at least 6 characters long
+                            </small>
+                          </div>
+                          <div class="mt-4">
+                            <label class="block text-sm font-medium text-black">Confirm Password</label>
+                            <input 
+                              type="password" 
+                              formControlName="confirmPassword"
+                              class="w-full bg-white text-black border border-dark rounded p-2 mt-1"
+                              [class.border-red-500]="(passwordForm.hasError('mismatch') || passwordForm.get('confirmPassword')?.invalid) && passwordForm.get('confirmPassword')?.touched">
+                            <small *ngIf="passwordForm.get('confirmPassword')?.hasError('required') && passwordForm.get('confirmPassword')?.touched" 
+                                   class="text-red-500 text-xs">
+                              Please confirm your new password
+                            </small>
+                            <small *ngIf="passwordForm.hasError('mismatch') && passwordForm.get('confirmPassword')?.touched" 
+                                   class="text-red-500 text-xs">
+                              Passwords do not match
+                            </small>
+                          </div>
+                          <div *ngIf="serverError" class="mt-4 p-2 bg-red-100 border border-red-400 text-red-700 rounded">
+                            {{ serverError }}
+                          </div>
+                          <div *ngIf="successMessage" class="mt-4 p-2 bg-green-100 border border-green-400 text-green-700 rounded">
+                            {{ successMessage }}
+                          </div>
+                          <div class="mt-6">
+                            <button 
+                              type="submit" 
+                              class="bg-indigo-500 hover:bg-indigo-400 text-white py-2 px-4 rounded w-full"
+                              [disabled]="passwordForm.invalid || isSubmitting">
+                              <span *ngIf="!isSubmitting">Save</span>
+                              <span *ngIf="isSubmitting">Saving...</span>
+                            </button>
+                          </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="loading-overlay" *ngIf="isSigningOut">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Signing out...</p>
+        </div>
+    </div>
+</div>

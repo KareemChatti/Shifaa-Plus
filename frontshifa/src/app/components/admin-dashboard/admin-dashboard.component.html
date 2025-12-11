@@ -1,0 +1,102 @@
+<div class="admin-dashboard">
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <img src="assets/img/shifa.png" alt="Logo">
+    </div>
+    <div class="sidebar-menu">
+      <ul>
+        <li class="active">
+          <a routerLink="/admin/dashboard">
+            <div class="icon"></div>
+            Dashboard
+          </a>
+        </li>
+        <hr class="sidebar-divider" />
+        <li>
+          <a (click)="DoctorRequests()">
+            <div class="icon"></div>
+            Doctor Requests
+          </a>
+        </li>
+        <hr class="sidebar-divider" />
+        <li>
+          <a (click)="viewUsers()">
+            <div class="icon"></div>
+            User Management
+          </a>
+        </li>
+        <hr class="sidebar-divider" />
+        <li>
+          <a (click)="signOut()">
+            <div class="icon"></div>
+            Sign Out
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="main-content">
+    <div class="navbar">
+    </div>
+
+    <div class="dashboard-container">
+      <div class="stats-grid">
+        <div class="stat-card patients">
+          <div class="card-icon">👨‍⚕️</div>
+          <div class="card-content">
+            <h3>Total Patients</h3>
+            <p class="stat-value">{{ totalPatients }}</p>
+          </div>
+        </div>
+        <div class="stat-card doctors">
+          <div class="card-icon">👩‍⚕️</div>
+          <div class="card-content">
+            <h3>Total Doctors</h3>
+            <p class="stat-value">{{ totalDoctors }}</p>
+          </div>
+        </div>
+        <div class="stat-card appointments">
+          <div class="card-icon">📅</div>
+          <div class="card-content">
+            <h3>Total Appointments</h3>
+            <p class="stat-value">{{ totalAppointments }}</p>
+          </div>
+        </div>
+        <div class="stat-card upcoming">
+          <div class="card-icon">⏳</div>
+          <div class="card-content">
+            <h3>Upcoming Appointments</h3>
+            <p class="stat-value">{{ upcomingAppointments }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="charts-section">
+        <div class="chart-container">
+          <h2>Users Distribution</h2>
+          <canvas id="usersChart" width="400" height="400"></canvas>
+        </div>
+
+
+        <div class="chart-container">
+          <h2>Upcoming Appointments</h2>
+          <canvas id="appointmentsChart1" width="400" height="400"></canvas>
+        </div>
+        <div class="chart-container">
+          <h2>Passed Appointments</h2>
+          <canvas id="appointmentsChart2" width="400" height="400"></canvas>
+        </div>
+
+        <div class="chart-container specialty">
+          <h2>Monthly Appointments</h2>
+          <canvas id="monthlyAppointmentsChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="loading-overlay" *ngIf="isSigningOut">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Signing out...</p>
+    </div>
+  </div>
+</div>
